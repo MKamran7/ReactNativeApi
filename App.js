@@ -1,11 +1,25 @@
 import { NavigationContainer } from '@react-navigation/native';
-import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
 import FavoritesProvider from "./Context/FavoritesContext";
-import Tabs from "./routes/Tabs";
-import {GestureHandlerRootView} from "react-native-gesture-handler";
 
-const Stack = createNativeStackNavigator()
+import {GestureHandlerRootView} from "react-native-gesture-handler";
+import RootDrawer from "./routes/RootDrawer";
+import {SQLiteProvider} from "expo-sqlite";
+//
+//
+export async function initDb(db){
+
+    await db.execAsync(`
+        CREATE TABLE IF NOT EXISTS notes(
+            id  INTEGER PRIMARY KEY AUTOINCREMENT,
+            recipeId TEXT NOT NULL,
+            text TEXT NOT NULL,
+            createdAt TEXT DEFAULT (datetime('now'))
+        );
+    `);
+
+}
+
 
 export default function App() {
 
@@ -13,17 +27,22 @@ export default function App() {
 
 
     return (
+
+        <SQLiteProvider databaseName = "recipes.db" onInit={initDb}>
+
 <GestureHandlerRootView>
 
         <FavoritesProvider>
             <NavigationContainer>
 
-         <Tabs/>
+         <RootDrawer/>
 
         </NavigationContainer>
         </FavoritesProvider>
 
     </GestureHandlerRootView>
+
+    </SQLiteProvider>
 
 
     );

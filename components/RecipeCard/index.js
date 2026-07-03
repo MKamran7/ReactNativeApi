@@ -12,7 +12,7 @@ const RecipeCard = ({ recipe }) => {
                 <Text style={styles.category}>{recipe.category}</Text>
                 <Text style={styles.area}>{recipe.area}</Text>
             </View>
-            <Pressable style={styles.heart} onPress={() => toggleFavorite(recipe.id)}>
+            <Pressable style={styles.heart} onPress={() => toggleFavorite(recipe)}>
             <Text style={{fontsize: 20}}> {isFavorite(recipe.id) ? '❤️':'🤍'}</Text>
             </Pressable>
         </View>

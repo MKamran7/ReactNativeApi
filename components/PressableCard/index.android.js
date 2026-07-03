@@ -14,5 +14,5 @@ const PressableCard = ({ onPress, style, children }) => {
         </Pressable>
     )
 }
-
+//
 export default PressableCard

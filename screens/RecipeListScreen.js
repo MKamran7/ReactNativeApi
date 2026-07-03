@@ -1,35 +1,72 @@
 import {useEffect, useState} from "react";
-import { FlatList, TextInput, useWindowDimensions, View, StyleSheet, Text, Pressable } from "react-native";
+import {
+    FlatList,
+    TextInput,
+    useWindowDimensions,
+    View,
+    StyleSheet,
+    Text,
+    ActivityIndicator
+} from "react-native";
 import { useNavigation } from "@react-navigation/native";
-import { RECIPES } from '../data/recipes';
 import RecipeCard from "../components/RecipeCard";
 import PressableCard from "../components/PressableCard";
+import {RECIPES} from "../data/recipes";
 
 const RecipeListScreen = () => {
     const navigation = useNavigation()
-    const [quary, setQuary] = useState('')
+    const [quary, setQuary] = useState('chicken')
     const { width, height } = useWindowDimensions()
     const numColumns = width > height ? 3 : 2
     const filtered = RECIPES.filter((item) => item.name.toLowerCase().includes(quary.toLowerCase()))
     const [recipes, setRecipes] = useState([])
     const [loading, setLoading] = useState(true)
+    const [error, setError] = useState(null)
 
     const GetMeals = async () => {
 
 
-            const res = await fetch ('www.themealdb.com/api/json/v1/1/random.php')
-            console.log("ress")
-            console.log(res)
+         try {
+             setLoading(true)
+             setError(null)
+             const res = await fetch(`https://themealdb.com/api/json/v1/1/search.php?s=${quary}`)
+             const json = await res.json();
+             const mapped = json.meals.map(m=>({
+
+                     id: m.idMeal,
+                     name: m.strMeal,
+                     category: m.strCategory,
+                     area: m.strArea,
+                     thumb: m.strMealThumb,
 
 
+             }))
+
+             setRecipes(mapped)
+         }
+
+        catch(err){
+             setError('Не удалось загрузить рецепт')
+
+             console.log(err)
+         }
+
+         finally {
+             setLoading(false)
+
+         }
 
 
 
     }
-GetMeals()
-    // useEffect(() => {
-    //
-    // }
+
+
+    useEffect(() => {
+        GetMeals()
+    },[quary])
+
+    if (loading) return <ActivityIndicator size={'large'} color='white' />
+    if (error) return <Text style={{textAlign: 'center', marginTop: 40}}>{error}</Text>
 
     return (
         <View style={styles.screen}>
@@ -41,7 +78,7 @@ GetMeals()
                 style={styles.search}
             />
             <FlatList
-                data={filtered}
+                data={recipes}
                 key={numColumns}
                 numColumns={numColumns}
                 keyExtractor={(item) => item.id}
