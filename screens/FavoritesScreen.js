@@ -10,7 +10,7 @@ const FavoritesScreen = () => {
 
     const{favorites} = useFavorites()
     const navigation = useNavigation();
-    const list = RECIPES.filter(r=> favorites.includes(r.id))
+
 
 
 return (
@@ -23,7 +23,7 @@ return (
        componentContainerStyle = {{padding: 6, gap: 20}}
        renderItem={({item}) =>
 
-              <RecipeCard recipe={item} />}
+              <RecipeCard recipe={item}  />}
        listEmptyComponent = {(<Text> Пока пусто </Text>)}
 
    />

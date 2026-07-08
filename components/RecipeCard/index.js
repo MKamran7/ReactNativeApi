@@ -21,6 +21,7 @@ const RecipeCard = ({ recipe }) => {
 
 const styles = StyleSheet.create({
     card: {
+        marginTop: 50,
         backgroundColor: '#fff',
         borderRadius: 12,
         overflow: 'hidden',
@@ -31,7 +32,8 @@ const styles = StyleSheet.create({
     },
     image: {
         width: '100%',
-        aspectRatio: 1
+        aspectRatio: 1,
+
     },
     info: {
         position: 'static',

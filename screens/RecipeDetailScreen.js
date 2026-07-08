@@ -6,43 +6,43 @@ import {useEffect, useState} from "react";
 
 const RecipeDetailScreen = () => {
 
-    const db = useSQLiteContext();
+    // const db = useSQLiteContext();
     const [routes, setRoutes] = useState([]);
     const { recipe } = useRoute().params;
     const [full, setFull] = useState(null);
     const [textfull, setTextfull] = useState(false);
-
-    const [text, setText] = useState('');
+    const text = full?.strInstructions ?? ''
+    // const [text, setText] = useState('');
 
     const getRecipe =  () => {
 
 
-       const addNotes = async () => {
-        console.log(text, recipe);
-           try{
-            await db.runAsync (`INSERT INTO notes (recipeId, text) VALUES (?,?)`,
-            recipe.id, text)
-            loadNotes()}
-
-            catch(err){console.log(err)}
-
-       }
-
-       //  export async function loadNotes(param ){
+       // const addNotes = async () => {
+       //  console.log(text, recipe);
+       //     try{
+       //      await db.runAsync (`INSERT INTO notes (recipeId, text) VALUES (?,?)`,
+       //      recipe.id, text)
+       //      loadNotes()}
        //
-       //     const rows = await db.getAllAsync
-       //      (`SELECT * FROM notes WHERE recipeId = ? ORDER BY createdAt DESC`,
-       //          recipe.id
-       //      );
-       //     setRoutes(rows);
-       //      console.log(rows, 'rows')
+       //      catch(err){console.log(err)}
        //
-       //
-       //  }
-       //
-       //  useEffect( () => {loadNotes(); } , [loadNotes])
+       // }
 
-        useEffect(() => {navigation.setOptions({title: recipe.name}); } , [recipe]);
+        // export async function loadNotes(param ){
+        //
+        //    const rows = await db.getAllAsync
+        //     (`SELECT * FROM notes WHERE recipeId = ? ORDER BY createdAt DESC`,
+        //         recipe.id
+        //     );
+        //    setRoutes(rows);
+        //     console.log(rows, 'rows')
+        //
+        //
+        // }
+
+        // useEffect( () => {loadNotes(); } , [loadNotes])
+
+        // useEffect(() => {navigation.setOptions({title: recipe.name}); } , [recipe]);
 
 
         fetch(`https://www.themealdb.com/api/json/v1/1/lookup.php?i=${recipe.id}`)
@@ -100,12 +100,12 @@ const RecipeDetailScreen = () => {
                             <Text>{!textfull ? 'Show more' : 'Hide'}</Text>
                         </Pressable></Text>
                 </View>
-                <View>
-                    <TextInput values = {text} onChangeText={setText}/>
-                    <Button title = 'Add' onpress ={addNotes}/>
-                    <View>{routes.map(item => <Text key = {item.id}>{item.text}</Text>)}</View>
+                {/*<View>*/}
+                {/*    <TextInput values = {text} onChangeText={setText}/>*/}
+                {/*    /!*<Button title = 'Add' onpress ={addNotes}/>*!/*/}
+                {/*    <View>{routes.map(item => <Text key = {item.id}>{item.text}</Text>)}</View>*/}
 
-                </View>
+                {/*</View>*/}
 
             </ScrollView>
         )

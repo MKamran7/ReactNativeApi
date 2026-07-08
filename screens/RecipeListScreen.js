@@ -12,10 +12,11 @@ import { useNavigation } from "@react-navigation/native";
 import RecipeCard from "../components/RecipeCard";
 import PressableCard from "../components/PressableCard";
 import {RECIPES} from "../data/recipes";
+import {load, save} from "../utilis/storage"
 
 const RecipeListScreen = () => {
     const navigation = useNavigation()
-    const [quary, setQuary] = useState('chicken')
+    const [quary, setQuary] = useState('')
     const { width, height } = useWindowDimensions()
     const numColumns = width > height ? 3 : 2
     const filtered = RECIPES.filter((item) => item.name.toLowerCase().includes(quary.toLowerCase()))
@@ -65,8 +66,6 @@ const RecipeListScreen = () => {
         GetMeals()
     },[quary])
 
-    if (loading) return <ActivityIndicator size={'large'} color='white' />
-    if (error) return <Text style={{textAlign: 'center', marginTop: 40}}>{error}</Text>
 
     return (
         <View style={styles.screen}>
@@ -77,7 +76,8 @@ const RecipeListScreen = () => {
                 placeholderTextColor={'#94a3b8'}
                 style={styles.search}
             />
-            <FlatList
+            {loading? ( <ActivityIndicator size={'large'} color='white'/>) : error? ( <Text style={{textAlign: 'center', marginTop: 40}}>{error}</Text>)
+                : <FlatList
                 data={recipes}
                 key={numColumns}
                 numColumns={numColumns}
@@ -85,14 +85,18 @@ const RecipeListScreen = () => {
                 contentContainerStyle={{ padding: 6 }}
                 renderItem={({ item }) =>
                     <PressableCard
-                        onPress={() => { navigation.navigate('RecipeDetail', { recipe: item }) }}
+                        onPress={async () => {
+                            const recent = await load ('recent', [])
+                            const next = [item, ...recent].slice(0,5)
+                            await save('recent', next)
+                            navigation.navigate('RecipeDetail', { recipe: item }) }}
                         style={{ flex: 1 / numColumns, padding: 6 }}
                     >
                         <RecipeCard recipe={item} />
                     </PressableCard>
                 }
                 ListEmptyComponent={<Text style={styles.empty}>Ничего не найдено</Text>}
-            />
+            />}
         </View>
     )
 }
